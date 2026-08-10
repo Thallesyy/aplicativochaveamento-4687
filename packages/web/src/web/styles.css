@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", "Poppins", ui-sans-serif, sans-serif;
+
+  --color-ink: #05070f;
+  --color-surface: #0b1020;
+  --color-surface-2: #121a31;
+  --color-surface-3: #1a2440;
+  --color-line: #1e2a47;
+  --color-line-2: #2b3a5f;
+  --color-cream: #eef2ff;
+  --color-mute: #8494b8;
+  --color-cyan: #22d3eee6;
+  --color-neon: #22d3ee;
+  --color-gold: #f5c542;
+  --color-silver: #c7cedb;
+  --color-bronze: #c97b3c;
+  --color-danger: #f04e4e;
+  --color-grass: #4ade80;
+
+  --radius-card: 0.875rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: var(--color-line);
+  }
+
+  html,
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-image:
+      radial-gradient(900px 600px at 12% -10%, #12224d 0%, transparent 60%),
+      radial-gradient(800px 500px at 88% 0%, #0d2a3d 0%, transparent 55%),
+      radial-gradient(1200px 800px at 50% 120%, #10173a 0%, transparent 60%);
+      background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  /* Remove as setinhas dos inputs numéricos de placar */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  ::selection {
+    background: var(--color-neon);
+    color: var(--color-ink);
+  }
+}
+
+@utility grain {
+  position: relative;
+}
+
+@utility panel {
+  background: color-mix(in oklab, var(--color-surface) 88%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(6px);
+}
+
+@utility score-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+/* Scrollbar discreta no container do bracket */
+.bracket-scroll::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+.bracket-scroll::-webkit-scrollbar-track {
+  background: #0a0f1e;
+}
+.bracket-scroll::-webkit-scrollbar-thumb {
+  background: #24314f;
+  border-radius: 999px;
+}
+.bracket-scroll::-webkit-scrollbar-thumb:hover {
+  background: #33456d;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes pulse-line {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.trophy-glow {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-gold) 45%, transparent),
+    0 18px 60px -20px color-mix(in oklab, var(--color-gold) 55%, transparent);
+}
+
+.winner-glow {
+  box-shadow:
+    inset 3px 0 0 0 var(--color-neon),
+    0 10px 30px -18px color-mix(in oklab, var(--color-neon) 70%, transparent);
+}
